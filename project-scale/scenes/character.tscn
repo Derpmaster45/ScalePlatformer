@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b2iqvhc1xkjot"]
+
+[ext_resource type="Script" uid="uid://bppgrqe5phkav" path="res://Scripts/character.gd" id="1_dp8ca"]
+[ext_resource type="Texture2D" uid="uid://b444knogbf3f6" path="res://Assets/character_purple_idle.png" id="1_glpr6"]
+[ext_resource type="Texture2D" uid="uid://dg56dp3vfehpf" path="res://Assets/character_purple_walk_a.png" id="2_lrhn5"]
+[ext_resource type="Texture2D" uid="uid://bp5lmjyneovfi" path="res://Assets/character_purple_jump.png" id="2_my7n2"]
+[ext_resource type="Texture2D" uid="uid://d0yxccplhh0h7" path="res://Assets/character_purple_walk_b.png" id="3_my7n2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ovtm7"]
+radius = 30.0
+height = 98.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c48he"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_glpr6")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_my7n2")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_my7n2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_lrhn5")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=426855505]
+script = ExtResource("1_dp8ca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=878547359]
+position = Vector2(0, 23)
+shape = SubResource("CapsuleShape2D_ovtm7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1881503268]
+sprite_frames = SubResource("SpriteFrames_c48he")
+animation = &"Walk"
+autoplay = "Idle"
+frame_progress = 0.8748868
